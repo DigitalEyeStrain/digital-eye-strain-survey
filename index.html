@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Eye Strain Survey</title>
+  <style>
+    body { font-family: Arial; max-width: 800px; margin: auto; padding: 20px; }
+    h1, h2 { text-align: center; }
+    .section { margin-bottom: 30px; }
+    .question { margin-bottom: 15px; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    canvas { margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+<h1>Digital Eye Strain Survey</h1>
+<p>Please answer the following questions honestly.</p>
+
+<div class="section">
+  <h2>Section 1: Demographics</h2>
+  <div class="question">
+    <p>1. What is your age?</p>
+    <input type="radio" name="age" value="<15"> <15<br>
+    <input type="radio" name="age" value="15–18"> 15–18<br>
+    <input type="radio" name="age" value="19–22"> 19–22<br>
+    <input type="radio" name="age" value=">22"> >22<br>
+  </div>
+  <div class="question">
+    <p>2. What is your gender?</p>
+    <input type="radio" name="gender" value="Male"> Male<br>
+    <input type="radio" name="gender" value="Female"> Female<br>
+    <input type="radio" name="gender" value="Prefer not to say"> Prefer not to say<br>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Section 2: Screen Use</h2>
+  <div class="question">
+    <p>3. How many hours do you spend daily on digital devices?</p>
+    <input type="radio" name="hours" value="<2"> Less than 2 hours<br>
+    <input type="radio" name="hours" value="2–4"> 2–4 hours<br>
+    <input type="radio" name="hours" value="4–6"> 4–6 hours<br>
+    <input type="radio" name="hours" value=">6"> More than 6 hours<br>
+  </div>
+  <div class="question">
+    <p>4. What type of device do you use most frequently?</p>
+    <input type="radio" name="device" value="Smartphone"> Smartphone<br>
+    <input type="radio" name="device" value="Laptop/PC"> Laptop/PC<br>
+    <input type="radio" name="device" value="Tablet"> Tablet<br>
+    <input type="radio" name="device" value="Other"> Other<br>
+  </div>
+  <div class="question">
+    <p>5. How often do you use digital devices continuously without a break?</p>
+    <input type="radio" name="continuous" value="<1"> Less than 1 hour<br>
+    <input type="radio" name="continuous" value="1–2"> 1–2 hours<br>
+    <input type="radio" name="continuous" value="2–3"> 2–3 hours<br>
+    <input type="radio" name="continuous" value=">3"> More than 3 hours<br>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Section 3: Symptoms</h2>
+  <div class="question">
+    <p>6a. Eye fatigue:</p>
+    <input type="radio" name="eye_fatigue" value="Never"> Never<br>
+    <input type="radio" name="eye_fatigue" value="Sometimes"> Sometimes<br>
+    <input type="radio" name="eye_fatigue" value="Often"> Often<br>
+    <input type="radio" name="eye_fatigue" value="Always"> Always<br>
+  </div>
+  <div class="question">
+    <p>6b. Headache:</p>
+    <input type="radio" name="headache" value="Never"> Never<br>
+    <input type="radio" name="headache" value="Sometimes"> Sometimes<br>
+    <input type="radio" name="headache" value="Often"> Often<br>
+    <input type="radio" name="headache" value="Always"> Always<br>
+  </div>
+  <div class="question">
+    <p>6c. Blurred vision:</p>
+    <input type="radio" name="blurred_vision" value="Never"> Never<br>
+    <input type="radio" name="blurred_vision" value="Sometimes"> Sometimes<br>
+    <input type="radio" name="blurred_vision" value="Often"> Often<br>
+    <input type="radio" name="blurred_vision" value="Always"> Always<br>
+  </div>
+  <div class="question">
+    <p>6d. Dry eyes:</p>
+    <input type="radio" name="dry_eyes" value="Never"> Never<br>
+    <input type="radio" name="dry_eyes" value="Sometimes"> Sometimes<br>
+    <input type="radio" name="dry_eyes" value="Often"> Often<br>
+    <input type="radio" name="dry_eyes" value="Always"> Always<br>
+  </div>
+  <div class="question">
+    <p>6e. Neck or shoulder pain:</p>
+    <input type="radio" name="neck_pain" value="Never"> Never<br>
+    <input type="radio" name="neck_pain" value="Sometimes"> Sometimes<br>
+    <input type="radio" name="neck_pain" value="Often"> Often<br>
+    <input type="radio" name="neck_pain" value="Always"> Always<br>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Section 4: Preventive Measures</h2>
+  <div class="question">
+    <p>7. Do you follow the 20-20-20 rule?</p>
+    <input type="radio" name="rule" value="Yes"> Yes<br>
+    <input type="radio" name="rule" value="No"> No<br>
+  </div>
+  <div class="question">
+    <p>8. Do you use anti-glare or blue-light filtering glasses/screens?</p>
+    <input type="radio" name="glasses" value="Yes"> Yes<br>
+    <input type="radio" name="glasses" value="No"> No<br>
+  </div>
+  <div class="question">
+    <p>9. How comfortable is your screen viewing environment?</p>
+    <input type="radio" name="comfort" value="Very comfortable"> Very comfortable<br>
+    <input type="radio" name="comfort" value="Moderate"> Moderate<br>
+    <input type="radio" name="comfort" value="Uncomfortable"> Uncomfortable<br>
+  </div>
+</div>
+
+<button onclick="submitSurvey()">Submit</button>
+
+<canvas id="resultChart" width="700" height="400"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+let responses = [];
+
+function submitSurvey() {
+  const fields = [
+    "age","gender","hours","device","continuous",
+    "eye_fatigue","headache","blurred_vision","dry_eyes","neck_pain",
+    "rule","glasses","comfort"
+  ];
+  
+  let entry = {};
+  for(let f of fields) {
+    let selected = document.querySelector('input[name="'+f+'"]:checked');
+    if(!selected) {
+      alert("Please answer all questions!");
+      return;
+    }
+    entry[f] = selected.value;
+  }
+  
+  responses.push(entry);
+  alert("Thank you! Your response has been recorded.");
+  
+  showResults();
+}
+
+function showResults() {
+  // Count answers
+  let counts = {};
+  responses.forEach(r => {
+    for(let key in r) {
+      if(!counts[key]) counts[key] = {};
+      if(!counts[key][r[key]]) counts[key][r[key]] = 0;
+      counts[key][r[key]]++;
+    }
+  });
+
+  // Prepare chart data (example: for 'hours' question)
+  const ctx = document.getElementById('resultChart').getContext('2d');
+  const labels = Object.keys(counts['hours']);
+  const data = Object.values(counts['hours']);
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Number of Students (Hours spent on devices)',
+        data: data,
+        backgroundColor: 'rgba(75, 192, 192, 0.7)'
+      }]
+    },
+    options: { scales: { y: { beginAtZero: true } } }
+  });
+}
+</script>
+
+</body>
+</html>
